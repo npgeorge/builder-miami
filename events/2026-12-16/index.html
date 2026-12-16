@@ -27,7 +27,7 @@
 <link rel="canonical" href="https://buildermiami.ai/events/2026-12-16/">
 <link rel="stylesheet" href="/deco-details.css?v=7">
 <link rel="stylesheet" href="/discussion-deco.css?v=5">
-<link rel="stylesheet" href="december.css?v=15">
+<link rel="stylesheet" href="december.css?v=18">
 <link rel="stylesheet" href="/night-mode.css?v=4">
 <link rel="stylesheet" href="/discussion-night.css?v=1">
 </head>
@@ -37,7 +37,7 @@
 <footer class="global-footer"><a class="archive-home-link" href="/">← All Builder Miami roundtables</a><span class="footer-keys"><kbd>M</kbd> Map &nbsp; <kbd>1–5</kbd> Topics &nbsp; <kbd>6</kbd> Showcase &nbsp; <kbd>7</kbd> Links &nbsp; <button data-action="help" aria-label="Keyboard shortcuts">? Shortcuts</button></span><button data-action="closing" class="small-button">Close the circle ↗</button></footer>
 <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="close" data-action="close-dialog" aria-label="Close dialog">×</button></div><div class="dialog-body" id="dialog-body"></div></dialog>
 <div class="toast hidden" role="status" id="toast"></div>
-<script src="content.js?v=88"></script>
+<script src="content.js?v=90"></script>
 <script>
 'use strict';
 const {sources,topics,eventInfo,showcaseGroups}=window.DECEMBER_ROUNDTABLE;
@@ -119,11 +119,14 @@ function openQuickSummary(id){
     <dl>${quickSummary.points.map(([label,text])=>`<div><dt>${esc(label)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>
   </div>`);
 }
+function sourceFormat(source){
+  return `<span class="source-format">${source.keyRead?'<strong class="source-key-read">Key read</strong> ':''}${esc(source.format)}</span>`;
+}
 function sourceLinks(c,ids=c.evidence,label=`Sources for ${c.title}`){
   if(!ids.length)return '';
   return `<nav class="source-list" aria-label="${esc(label)}">${ids.map(id=>{
     const source=sources[id];
-    const link=`<a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer"><span class="source-title">${esc(source.title)}</span><span class="source-format">${esc(source.format)}</span><span class="source-arrow" aria-hidden="true">↗</span></a>`;
+    const link=`<a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer"><span class="source-title">${esc(source.title)}</span>${sourceFormat(source)}<span class="source-arrow" aria-hidden="true">↗</span></a>`;
     const primary=sources[source.primarySource];
     if(primary && !ids.includes(source.primarySource)){
       return `<div class="source-pair">${link}<a class="source-primary" href="${esc(primary.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(primary.title)}">${esc(primary.format)} <span aria-hidden="true">↗</span></a></div>`;
@@ -175,7 +178,7 @@ function renderLinks(){
     </section>`;
   const search=app.querySelector('input[type="search"]'), select=app.querySelector('select');
   const index = Object.fromEntries(Object.entries(sources).map(([id,s]) =>
-    [id,[s.title,s.url,s.format,s.summary].join(' ').toLowerCase()]));
+    [id,[s.title,s.url,s.format,s.summary,s.keyRead?'key read':''].join(' ').toLowerCase()]));
   function updateResults(){
     const query=search.value.toLowerCase().trim();
     const unique=new Set();
@@ -191,7 +194,7 @@ function renderLinks(){
         return `<tbody>
           <tr class="links-case-heading"><th colspan="2" scope="rowgroup">${esc(c.label)}</th></tr>
           ${main.map(id=>{const s=sources[id];return `<tr class="links-entry">
-            <th scope="row"><a class="source-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span class="source-title">${esc(s.title)}</span><span class="source-arrow" aria-hidden="true">↗</span></a>${summaryButton(id)}<span class="source-format">${esc(s.format)}</span></th>
+            <th scope="row"><a class="source-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span class="source-title">${esc(s.title)}</span><span class="source-arrow" aria-hidden="true">↗</span></a>${summaryButton(id)}${sourceFormat(s)}</th>
             <td class="link-summary">${esc(s.summary)}</td>
           </tr>`;}).join('')}
           ${more.length?`<tr class="reading-row"><td colspan="2"><details ${query?'open':''}>

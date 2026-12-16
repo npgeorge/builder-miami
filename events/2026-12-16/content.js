@@ -494,7 +494,7 @@ window.DECEMBER_ROUNDTABLE = {
           "id": "agents-1",
           "label": "Orchestrating Intelligence",
           "focusLabel": "Orchestration",
-          "overviewSourceCount": 4,
+          "overviewSourceCount": 5,
           "title": "Put the org chart on trial",
           "type": "Sources & Discussion",
           "date": "December 2026",
@@ -520,9 +520,13 @@ window.DECEMBER_ROUNDTABLE = {
             "D369",
             "D194",
             "D578",
-            "D171"
+            "situationalAwarenessLetter5"
           ],
+          "focusRelated": {
+            "situationalAwarenessLetter5": ["D171"]
+          },
           "reading": [
+            "D171",
             "D143",
             "D378",
             "D514",
@@ -1474,6 +1478,21 @@ window.DECEMBER_ROUNDTABLE = {
       "format": "Commentary",
       "url": "https://x.com/martin_casado/status/2126750247309426780",
       "summary": "A practitioner describes where agents lose the thread on long assignments."
+    },
+    "situationalAwarenessLetter5": {
+      "title": "Situational Awareness · Letter 5",
+      "format": "PDF",
+      "keyRead": true,
+      "url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=32",
+      "summary": "In their Q3 2026 letter, Leopold Aschenbrenner and his team describe how an AI manager could coordinate hundreds of agents for weeks. Start with pages 32–39.",
+      "quickSummary": {
+        "context": "Leopold Aschenbrenner · Q3 2026",
+        "overview": "Aschenbrenner imagines delegating a whole project to a team of agents that can work together for weeks.",
+        "points": [
+          ["Your role", "You set the goal and make the hard calls. A lead agent divides the work and coordinates the team."],
+          ["Page 33", "Figure 18 compares how often you step in with a chatbot, a single agent and a virtual department."]
+        ]
+      }
     },
     "D171": {
       "title": "An Agent Runs a Lamp Workshop",
