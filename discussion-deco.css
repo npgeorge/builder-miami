@@ -46,7 +46,8 @@ html[data-theme] .deco-discussion .question-card::before,
 html[data-theme] .deco-discussion .question-card::after { display: none; }
 .deco-discussion .home-feature { min-height: 0; }
 html[data-theme] .deco-discussion .hero-copy { background: var(--deco-surface, #fff); padding: 28px 32px; border-top: 1px solid var(--faint-brass); }
-.deco-discussion .hero-visual { flex: 1; min-height: 300px; background: var(--deco-surface, #fff); }
+.deco-discussion .hero-visual { width: 100%; aspect-ratio: 3 / 2; flex: 1 0 auto; min-height: 0; background: var(--deco-surface, #fff); }
+.deco-discussion .hero-visual.statue--satoshi { aspect-ratio: 7 / 4; }
 .deco-discussion .hero-visual::after { display: none; }
 .deco-discussion .hero-art { object-fit: cover; }
 .deco-discussion .home .talk-title { color: var(--ink); font-size: clamp(32px,2.65vw,45px); line-height: 1.13; letter-spacing: -.5px; }
@@ -108,7 +109,14 @@ html[data-theme] .deco-discussion .topic-heading h1,.deco-discussion .links-head
 .deco-discussion .overview-numeral { color: var(--brass); font-family: Cinzel,Georgia,serif; }
 .deco-discussion .overview-card h2 { font-size: clamp(26px,2vw,34px); line-height: 1.2; }
 .deco-discussion .overview-summary { font-size: clamp(16px,1.15vw,19px); line-height: 1.6; }
-.deco-discussion .overview-question { position: relative; border-color: var(--faint-brass); font-size: clamp(23px,1.7vw,29px); padding-top: 22px; }
+/* Keep the divider at the top of the shared row and center the question beneath it. */
+.deco-discussion .overview-discussion { display: flex; flex-direction: column; }
+.deco-discussion .overview-question {
+  position: relative; display: flex; align-items: center; flex: 1 0 auto;
+  border-color: var(--faint-brass); font-size: clamp(23px,1.7vw,29px);
+  margin: 0; padding-block: 22px;
+}
+.deco-discussion .overview-discussion .case-principle { margin-top: 0; }
 .deco-discussion .overview-question::before { content: ''; position: absolute; top: -3px; left: 0; width: 5px; height: 5px; background: var(--orange); transform: rotate(45deg); }
 .deco-discussion .overview-focus,.deco-discussion .overview-back { background: transparent; border: 0; border-bottom: 1px solid var(--brass); color: var(--orange); padding: 13px 0; }
 .deco-discussion .overview-focus:hover,.deco-discussion .overview-back:hover { color: var(--ink); border-color: var(--orange); }
@@ -182,7 +190,6 @@ html[data-theme] .deco-discussion .dialog-head { background: var(--deco-surface,
 
 @media (max-width:1100px) {
  .deco-discussion .home { grid-template-columns: minmax(0,1fr); }
- .deco-discussion .hero-visual { min-height: 360px; }
  .deco-discussion .topic-nav .back { flex-basis: 100%; text-align: left; }
  .deco-discussion .topic-nav { justify-content: center; }
  .deco-discussion .discussion { grid-template-columns: minmax(0,1fr); }
@@ -204,7 +211,6 @@ html[data-theme] .deco-discussion .dialog-head { background: var(--deco-surface,
  .deco-discussion .event-date { font-size: 8px; letter-spacing: 1px; white-space: normal; }
  .deco-discussion .home,.deco-discussion .topic-shell,.deco-discussion .links-shell { width: 89%; padding-block: 32px; }
  .deco-discussion .home { gap: 25px; }
- .deco-discussion .hero-visual { min-height: 255px; }
  html[data-theme] .deco-discussion .hero-copy { padding: 24px; }
  .deco-discussion .home .talk-title { font-size: 32px; }
  .deco-discussion .intro { font-size: 16px; }

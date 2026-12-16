@@ -31,8 +31,8 @@ window.BUILDER_ART_LIBRARY = [
     "id": "jensen-bust",
     "name": "Jensen Huang",
     "category": "Mastheads & portraits",
-    "original": "/assets/jensen-open-intelligence-bust.png",
-    "preview": "/assets/jensen-open-intelligence-bust.png",
+    "original": "/assets/jensen-blue-sky.png",
+    "preview": "/assets/jensen-blue-sky.png",
     "width": 1536,
     "height": 1024,
     "night": {
@@ -45,13 +45,12 @@ window.BUILDER_ART_LIBRARY = [
     "id": "satoshi-bust",
     "name": "Imagined Satoshi",
     "category": "Mastheads & portraits",
-    "original": "/dist/assets/satoshi-marble-day.png",
-    "preview": "/dist/assets/coast/satoshi.jpg",
-    "width": 1659,
+    "original": "/assets/satoshi-engraved-day.png",
+    "width": 1660,
     "height": 948,
     "night": {
-      "original": "/assets/satoshi-night-green.png",
-      "width": 1660,
+      "original": "/assets/satoshi-engraved-night.png",
+      "width": 1659,
       "height": 948
     }
   },
