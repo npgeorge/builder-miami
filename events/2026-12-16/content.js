@@ -108,7 +108,7 @@ window.DECEMBER_ROUNDTABLE = {
           "title": "The part that takes six months",
           "type": "Sources & Discussion",
           "date": "December 2026",
-          "overview": "Amca redesigns hard-to-source parts. April teaches robots by demonstration. Czinger combines several components into one.",
+          "overview": "Amca redesigns hard-to-source parts and LEAP 71 turns design rules into hardware. April’s gloves record hand movements, and Physical Intelligence’s π₁ assembles a wire harness.",
           "body": "A supplier stops making a part that a customer still needs. Software can propose a replacement quickly. The customer needs to know that the new part fits, survives repeated use and can be made again.",
           "discussionPoints": [
             "Amca’s approach starts with gaps in existing supply chains.",
@@ -128,15 +128,15 @@ window.DECEMBER_ROUNDTABLE = {
           "evidence": [
             "D659",
             "D201",
-            "D709",
+            "physicalIntelligencePi1",
             "D186",
             "D618"
           ],
           "focusRelated": {
-            "D201": ["physicalIntelligencePi1"]
+            "D186": ["D709"]
           },
           "reading": [
-            "physicalIntelligencePi1",
+            "D709",
             "D189",
             "D306",
             "D309",
@@ -566,6 +566,7 @@ window.DECEMBER_ROUNDTABLE = {
           "id": "agents-2",
           "label": "The Next Billion Buyers",
           "focusLabel": "Buyers",
+          "overviewSourceCount": 4,
           "title": "A storefront for a buyer that never browses",
           "type": "Sources & Discussion",
           "date": "December 2026",
@@ -1430,19 +1431,43 @@ window.DECEMBER_ROUNDTABLE = {
       "title": "Management Science for Agents",
       "format": "Study",
       "url": "https://agent-sciences.org/blog/ams/",
-      "summary": "Researchers compare different ways of dividing problems and assigning responsibility to agents."
+      "summary": "Researchers compare different ways of dividing problems and assigning responsibility to agents.",
+      "quickSummary": {
+        "context": "ASRI · Avoiding groupthink",
+        "overview": "Agents explored math problems independently so they wouldn’t all latch onto the first idea.",
+        "points": [
+          ["Teamwork", "Teams of four tried to prove each answer. A separate agent checked the proof."],
+          ["Result", "The full system solved 18 of 23 difficult math problems. Agents working independently solved 8."]
+        ]
+      }
     },
     "D194": {
       "title": "Scaling Swarms at Hugging Face",
       "format": "Guide",
       "url": "https://x.com/lvwerra/status/2125612908499349833",
-      "summary": "The authors share lessons from coordinating large groups of agents."
+      "summary": "The authors share lessons from coordinating large groups of agents.",
+      "quickSummary": {
+        "context": "Hugging Face · PyBot",
+        "overview": "Over nine days, up to 1,000 agents built a chatbot that generates replies using Python code alone.",
+        "points": [
+          ["Roles", "Teams handled different jobs, from remembering past messages to composing replies."],
+          ["Review", "Each change had to improve sample conversations and win another agent’s approval."]
+        ]
+      }
     },
     "D578": {
       "title": "Microsoft’s Freehand Experiment",
       "format": "Paper",
       "url": "https://arxiv.org/html/2612.02442v2",
-      "summary": "Researchers test whether giving an agent fewer prescribed steps can improve results."
+      "summary": "Researchers test whether giving an agent fewer prescribed steps can improve results.",
+      "quickSummary": {
+        "context": "Microsoft · Agent autonomy",
+        "overview": "Freehand gave agents a command line and a running cost estimate. They chose their own steps and what to remember.",
+        "points": [
+          ["Result", "Across 11 tests, leading models scored 5.1 points higher on average and cost 45% less than with their usual tools."],
+          ["The catch", "Less capable models did better with more guidance."]
+        ]
+      }
     },
     "D259": {
       "title": "Martin Casado on Long Tasks",
